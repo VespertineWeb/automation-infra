@@ -28,18 +28,13 @@ This infrastructure setup provides a scalable and production-ready environment f
    cd n8n-infra
    ```
 
-2. **Set up environment variables**
+2. **Run the auto-installer**
    
-   Copy the example environment file and configure your variables:
+   The interactive installer will guide you through the setup process, including credential and domain configuration.
    
    ```bash
-   cp .env.example .env
+   ./install.sh
    ```
-   
-   Edit the `.env` file with your specific configuration values. Make sure to:
-   - Set strong passwords for PostgreSQL and Redis
-   - Configure your encryption key for n8n
-   - Update host and port settings as needed
 
 3. **Start the services**
    ```bash
@@ -48,7 +43,7 @@ This infrastructure setup provides a scalable and production-ready environment f
 
 4. **Access n8n**
    
-   Open your browser and navigate to `http://localhost:5678`
+   Open your browser and navigate to the domain you configured during the installation (e.g., `https://n8n.yourdomain.com`).
 
 ## 🔧 Service Configuration
 

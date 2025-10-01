@@ -69,6 +69,17 @@ services:
       - n8n_api
       - evolution
 
+  cloudflared-tunnel:
+    image: cloudflare/cloudflared:latest
+    restart: unless-stopped
+    command: tunnel --no-autoupdate run
+    environment:
+      - TUNNEL_TOKEN=${CLOUDFLARE_TUNNEL_TOKEN}
+    networks:
+      - gmorang_network
+    depends_on:
+      - nginx
+
 networks:
   gmorang_network:
     name: gmorang_network
